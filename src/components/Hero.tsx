@@ -53,10 +53,15 @@ const ScrollResponsiveMarquee: React.FC = () => {
   return (
     <div className="absolute inset-x-0 bottom-[24vh] sm:bottom-[22vh] md:bottom-2 z-20 pointer-events-none overflow-hidden select-none">
       <div ref={trackRef} className="flex whitespace-nowrap will-change-transform w-fit">
-        <span className="font-sans font-normal text-[clamp(7rem,22vw,14rem)] md:text-[clamp(8.5rem,24vw,22rem)] leading-[0.82] tracking-[-0.04em] text-white pr-12 md:pr-24 drop-shadow-sm">
-          — {profile.name} — {profile.name}
-        </span>
-        <span className="font-sans font-normal text-[clamp(7rem,22vw,14rem)] md:text-[clamp(8.5rem,24vw,22rem)] leading-[0.82] tracking-[-0.04em] text-white pr-12 md:pr-24 drop-shadow-sm">
+        <h1 className="font-sans font-normal text-[clamp(7rem,22vw,14rem)] md:text-[clamp(8.5rem,24vw,22rem)] leading-[0.82] tracking-[-0.04em] text-white pr-12 md:pr-24 drop-shadow-sm m-0">
+          <span aria-hidden="true">— </span>
+          {profile.name}
+          <span aria-hidden="true"> — {profile.name}</span>
+        </h1>
+        <span
+          aria-hidden="true"
+          className="font-sans font-normal text-[clamp(7rem,22vw,14rem)] md:text-[clamp(8.5rem,24vw,22rem)] leading-[0.82] tracking-[-0.04em] text-white pr-12 md:pr-24 drop-shadow-sm"
+        >
           — {profile.name} — {profile.name}
         </span>
       </div>

@@ -1,5 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "josiah-johnmark-portfolio-ne8i.vercel.app"
+        }
+      ],
+      "destination": "https://www.josiahjohnmark.tech/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [{ "source": "/admin", "destination": "/admin.html" }],
   "headers": [
     {

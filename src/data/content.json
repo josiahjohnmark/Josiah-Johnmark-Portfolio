@@ -44,7 +44,7 @@
   "about": {
     "paragraphs": [
       "I have always been interested in making things.",
-      "My journey started with more than seven years of traditional pencil art and gradually expanded into photography, digital art, UI/UX and software development. What connects all of it is simple: I like seeing ideas come to life.",
+      "I'm Josiah Nanjul Johnmark — also known online as JosyArt (Josy Art / Jossey Art), JMark (Josy JMark), and Jay Jay. My journey started with more than seven years of traditional pencil art and gradually expanded into photography, digital art, UI/UX and software development. What connects all of it is simple: I like seeing ideas come to life.",
       "I enjoy taking something from imagination to something real — designing it, building it, experimenting with it and refining it along the way. That same process shapes how I learn: I research deeply, explore different approaches, learn through building and improve from every mistake.",
       "Today I am focused on game development and creative technology, combining my background in art, design and development to create interactive experiences. Ludo NX is one example of that approach, bringing those disciplines together in a single project."
     ],
@@ -65,6 +65,14 @@
       {
         "label": "Based in",
         "value": "Nigeria, remote"
+      },
+      {
+        "label": "Artistic moniker",
+        "value": "JosyArt · Josy Art · Jossey Art"
+      },
+      {
+        "label": "Also known as",
+        "value": "Josiah Nanjul Johnmark · JMark · Josy JMark · Johnmar · Jay Jay"
       }
     ]
   },

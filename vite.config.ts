@@ -140,8 +140,96 @@ function adminRoute(): Plugin {
   };
 }
 
+/**
+ * Injects clean, semantic HTML from src/data/content.json into dist/index.html
+ * at build time so search engines, social scrapers, and AI crawlers index the
+ * full portfolio without waiting for client-side React hydration. React replaces
+ * #root immediately on mount.
+ */
+function seoFallback(): Plugin {
+  const esc = (s: unknown): string =>
+    String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  return {
+    name: 'seo-fallback',
+    apply: 'build',
+    transformIndexHtml(html, ctx) {
+      if (!ctx.filename.endsWith('index.html')) return html;
+      const contentPath = path.resolve(root, 'src/data/content.json');
+      const data = JSON.parse(fs.readFileSync(contentPath, 'utf-8'));
+
+      const socialsHtml = (data.socials || [])
+        .filter((s: { url?: string | null }) => Boolean(s.url))
+        .map(
+          (s: { label: string; url: string }) =>
+            `<li><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.label)}</a></li>`
+        )
+        .join('');
+
+      const factsHtml = (data.about?.facts || [])
+        .map((f: { label: string; value: string }) => `<dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd>`)
+        .join('');
+
+      const paragraphsHtml = (data.about?.paragraphs || [])
+        .map((p: string) => `<p>${esc(p)}</p>`)
+        .join('');
+
+      const projectsHtml = (data.projects || [])
+        .map((pr: {
+          title: string;
+          kind: string;
+          year: string;
+          summary: string;
+          role: string;
+          platform: string;
+          liveUrl?: string;
+          tools?: string[];
+        }) => {
+          const link = pr.liveUrl
+            ? `<p><a href="${esc(pr.liveUrl)}" rel="noopener noreferrer">${esc(pr.title)}</a></p>`
+            : '';
+          const tools = (pr.tools || []).map(esc).join(', ');
+          return `<article><h3>${esc(pr.title)} (${esc(pr.kind)}, ${esc(pr.year)})</h3><p>${esc(pr.summary)}</p><p>Role: ${esc(pr.role)} · Platform: ${esc(pr.platform)}${tools ? ` · Tools: ${tools}` : ''}</p>${link}</article>`;
+        })
+        .join('');
+
+      const capabilitiesHtml = (data.capabilities || [])
+        .map(
+          (c: { title: string; body: string; tools?: string[] }) =>
+            `<li><h3>${esc(c.title)}</h3><p>${esc(c.body)}</p><p>${(c.tools || []).map(esc).join(', ')}</p></li>`
+        )
+        .join('');
+
+      const fallback = `<div style="background:#1C1D20;color:#F1F1F1;min-height:100vh;padding:2rem;font-family:Manrope,system-ui,sans-serif">
+        <header><p>${esc(data.profile?.name)} — ${esc(data.profile?.role)}</p></header>
+        <main>
+          <section>
+            <h1>${esc(data.profile?.name)} — ${esc(data.profile?.role)}</h1>
+            <p>${esc(data.profile?.statement)}</p>
+            <p>${esc(data.profile?.location)}</p>
+          </section>
+          <section id="work"><h2>Selected work</h2>${projectsHtml}</section>
+          <section id="about"><h2>About ${esc(data.profile?.name)}</h2>${paragraphsHtml}<p>${esc(data.about?.closing)}</p><dl>${factsHtml}</dl></section>
+          <section id="capabilities"><h2>What I do</h2><ul>${capabilitiesHtml}</ul></section>
+          <section id="contact">
+            <h2>Contact</h2>
+            <p><a href="mailto:${esc(data.profile?.email)}">${esc(data.profile?.email)}</a></p>
+            <ul>${socialsHtml}</ul>
+          </section>
+        </main>
+      </div>`;
+
+      return html.replace('<div id="root"></div>', `<div id="root">${fallback}</div>`);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), adminRoute()],
+  plugins: [react(), tailwindcss(), adminRoute(), seoFallback()],
   resolve: {
     alias: { '@': path.resolve(root, '.') },
   },
