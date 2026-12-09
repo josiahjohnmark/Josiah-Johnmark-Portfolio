@@ -1,10 +1,26 @@
-import { getSupabase, type AnalyticsSession } from "./supabase";
+import type { AnalyticsSession } from "./supabase";
 
 /* ==========================================================================
    Real Visitor Analytics Tracker
    Tracks visits, country, city, device, browser, and real dwell time
    without blocking or degrading page performance.
    ========================================================================== */
+
+function hasSupabaseConfig(): boolean {
+  try {
+    const url =
+      window.localStorage.getItem("jj_supabase_url") ||
+      (import.meta.env.VITE_SUPABASE_URL as string) ||
+      "";
+    const key =
+      window.localStorage.getItem("jj_supabase_key") ||
+      (import.meta.env.VITE_SUPABASE_ANON_KEY as string) ||
+      "";
+    return Boolean(url.trim().startsWith("https://") && key.trim());
+  } catch {
+    return false;
+  }
+}
 
 const SESSION_KEY = "jj_visit_sid";
 const SESSION_START_KEY = "jj_visit_start";
@@ -148,8 +164,9 @@ export function initVisitorTracker(): () => void {
     return () => {};
   }
 
-  // Do not track admin panel visits as client portfolio views
-  if (window.location.pathname.startsWith("/admin")) {
+  // Do not track admin panel visits as client portfolio views, and skip loading
+  // the 425 KB Supabase client if analytics are not configured.
+  if (window.location.pathname.startsWith("/admin") || !hasSupabaseConfig()) {
     return () => {};
   }
 
@@ -165,12 +182,17 @@ export function initVisitorTracker(): () => void {
 
   let lastReportedDuration = 0;
 
+  const loadSupabase = async () => {
+    const { getSupabase } = await import("./supabase");
+    return getSupabase();
+  };
+
   // Function to send duration updates to Supabase
   const sendDurationUpdate = async (seconds: number) => {
     if (seconds <= lastReportedDuration) return;
     lastReportedDuration = seconds;
 
-    const supabase = getSupabase();
+    const supabase = await loadSupabase();
     if (!supabase) return;
 
     try {
@@ -186,44 +208,46 @@ export function initVisitorTracker(): () => void {
     }
   };
 
-  // Asynchronously record session start
-  (async () => {
-    const supabase = getSupabase();
-    if (!supabase) return;
+  // Defer session start so initial paint, fonts, and hero portrait load first
+  const initTimer = window.setTimeout(() => {
+    void (async () => {
+      const supabase = await loadSupabase();
+      if (!supabase) return;
 
-    const loc = await resolveLocation();
+      const loc = await resolveLocation();
 
-    const record: AnalyticsSession = {
-      session_id: sessionId,
-      page_path: pagePath,
-      referrer,
-      device_type: device,
-      browser,
-      os,
-      country: loc.country,
-      country_code: loc.country_code,
-      city: loc.city,
-      duration_seconds: Math.floor((Date.now() - startTime) / 1000),
-      screen_resolution: screenResolution,
-      updated_at: new Date().toISOString(),
-    };
+      const record: AnalyticsSession = {
+        session_id: sessionId,
+        page_path: pagePath,
+        referrer,
+        device_type: device,
+        browser,
+        os,
+        country: loc.country,
+        country_code: loc.country_code,
+        city: loc.city,
+        duration_seconds: Math.floor((Date.now() - startTime) / 1000),
+        screen_resolution: screenResolution,
+        updated_at: new Date().toISOString(),
+      };
 
-    try {
-      if (isNew) {
-        await supabase.from("portfolio_analytics").insert([record]);
-      } else {
-        await supabase
-          .from("portfolio_analytics")
-          .update({
-            duration_seconds: record.duration_seconds,
-            updated_at: record.updated_at,
-          })
-          .eq("session_id", sessionId);
+      try {
+        if (isNew) {
+          await supabase.from("portfolio_analytics").insert([record]);
+        } else {
+          await supabase
+            .from("portfolio_analytics")
+            .update({
+              duration_seconds: record.duration_seconds,
+              updated_at: record.updated_at,
+            })
+            .eq("session_id", sessionId);
+        }
+      } catch (e) {
+        console.warn("Analytics ping error:", e);
       }
-    } catch (e) {
-      console.warn("Analytics ping error:", e);
-    }
-  })();
+    })();
+  }, 1500);
 
   // Periodic heartbeat every 15 seconds to track active minutes spent
   const heartbeatTimer = window.setInterval(() => {
@@ -249,6 +273,7 @@ export function initVisitorTracker(): () => void {
   window.addEventListener("beforeunload", handlePageHide);
 
   return () => {
+    clearTimeout(initTimer);
     clearInterval(heartbeatTimer);
     document.removeEventListener("visibilitychange", handleVisibilityChange);
     window.removeEventListener("pagehide", handlePageHide);

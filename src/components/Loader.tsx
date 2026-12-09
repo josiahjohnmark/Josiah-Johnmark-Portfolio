@@ -59,8 +59,9 @@ const GREETINGS = [
 ];
 
 const TOTAL_GREETINGS = GREETINGS.length;
-const TOTAL_DURATION_MS = 2800;
-const HOLD_HELLO_MS = 1000; // Exactly 1 second on "Hello"
+const TOTAL_DURATION_MS = 900;
+const HOLD_HELLO_MS = 320; // Brief pause on "Hello"
+const LOADER_SEEN_KEY = "jj_loader_seen";
 
 interface LoaderProps {
   onStartOpening?: () => void;
@@ -70,7 +71,6 @@ interface LoaderProps {
 const curveEase = [0.76, 0, 0.24, 1] as const;
 
 const Loader: React.FC<LoaderProps> = ({ onStartOpening, onComplete }) => {
-  const [progress, setProgress] = useState(0);
   const [greeting, setGreeting] = useState(GREETINGS[0]);
   const [phase, setPhase] = useState<"counting" | "holding" | "rising" | "done">("counting");
   const [dimension, setDimension] = useState({ width: 0, height: 0 });
@@ -78,23 +78,37 @@ const Loader: React.FC<LoaderProps> = ({ onStartOpening, onComplete }) => {
   const startRef = useRef<number>(0);
   const rafRef = useRef<number>(0);
   const lastIdxRef = useRef<number>(-1);
+  const progressRef = useRef<HTMLSpanElement>(null);
 
-  // Measure window dimensions
+  // Skip loader on repeat visits in this tab or when reduced motion is preferred
   useEffect(() => {
+    try {
+      const seen = sessionStorage.getItem(LOADER_SEEN_KEY) === "1";
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (seen || reduced) {
+        setPhase("done");
+        onComplete();
+        return;
+      }
+    } catch {
+      /* Ignore storage access errors */
+    }
     setDimension({ width: window.innerWidth, height: window.innerHeight });
     const handleResize = () => {
       setDimension({ width: window.innerWidth, height: window.innerHeight });
     };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  }, [onComplete]);
 
   // Lock scroll to top while loader is active
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+    if (phase !== "done") {
+      window.scrollTo(0, 0);
+    }
+  }, [phase]);
 
-  // Progress counter and greeting cycler
+  // Progress counter and greeting cycler (updates percentage via ref to avoid 60fps re-renders)
   const tick = useCallback(
     (now: number) => {
       if (!startRef.current) startRef.current = now;
@@ -103,7 +117,9 @@ const Loader: React.FC<LoaderProps> = ({ onStartOpening, onComplete }) => {
 
       const eased = 1 - Math.pow(1 - t, 3);
       const pct = Math.round(eased * 100);
-      setProgress(pct);
+      if (progressRef.current) {
+        progressRef.current.textContent = `${String(pct).padStart(3, "\u2007")}%`;
+      }
 
       const idx = Math.min(
         Math.floor(eased * TOTAL_GREETINGS),
@@ -117,7 +133,9 @@ const Loader: React.FC<LoaderProps> = ({ onStartOpening, onComplete }) => {
       if (t < 1) {
         rafRef.current = requestAnimationFrame(tick);
       } else {
-        setProgress(100);
+        if (progressRef.current) {
+          progressRef.current.textContent = "100%";
+        }
         setGreeting(GREETINGS[TOTAL_GREETINGS - 1]);
         setPhase("holding");
       }
@@ -126,9 +144,10 @@ const Loader: React.FC<LoaderProps> = ({ onStartOpening, onComplete }) => {
   );
 
   useEffect(() => {
+    if (phase !== "counting") return;
     rafRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [tick]);
+  }, [tick, phase]);
 
   useEffect(() => {
     if (phase === "holding") {
@@ -155,10 +174,15 @@ const Loader: React.FC<LoaderProps> = ({ onStartOpening, onComplete }) => {
     <motion.div
       initial={{ top: 0 }}
       animate={isRising ? { top: "-100vh" } : { top: 0 }}
-      transition={{ duration: 0.95, ease: curveEase as unknown as number[] }}
+      transition={{ duration: 0.65, ease: curveEase as unknown as number[] }}
       onAnimationComplete={() => {
         if (isRising) {
           window.scrollTo(0, 0);
+          try {
+            sessionStorage.setItem(LOADER_SEEN_KEY, "1");
+          } catch {
+            /* Ignore storage errors */
+          }
           setPhase("done");
           onComplete();
         }
@@ -173,7 +197,7 @@ const Loader: React.FC<LoaderProps> = ({ onStartOpening, onComplete }) => {
         <motion.path
           initial={{ d: initialPath }}
           animate={isRising ? { d: targetPath } : { d: initialPath }}
-          transition={{ duration: 0.95, ease: curveEase as unknown as number[] }}
+          transition={{ duration: 0.65, ease: curveEase as unknown as number[] }}
         />
       </svg>
 
@@ -194,8 +218,11 @@ const Loader: React.FC<LoaderProps> = ({ onStartOpening, onComplete }) => {
 
         <div className="w-[60px] h-px bg-white/20" />
 
-        <span className="text-white/40 font-mono text-sm md:text-base tracking-widest tabular-nums">
-          {String(progress).padStart(3, "\u2007")}%
+        <span
+          ref={progressRef}
+          className="text-white/40 font-mono text-sm md:text-base tracking-widest tabular-nums"
+        >
+          {"\u2007\u20070%"}
         </span>
       </div>
     </motion.div>

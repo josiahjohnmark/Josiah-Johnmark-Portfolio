@@ -62,15 +62,18 @@ const Contact: React.FC = () => {
         <div className="pb-16 md:pb-24">
           <div className="flex items-center gap-5 md:gap-8 mb-4">
             <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full overflow-hidden shrink-0 border-2 border-white/20 bg-[#999D9E] flex items-end justify-center pt-2 shadow-2xl">
-              <img
-                src="/brand/portrait-clean.png"
-                alt={profile.name}
-                width={120}
-                height={120}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto object-bottom scale-110 drop-shadow-md"
-              />
+              <picture className="w-full flex items-end justify-center">
+                <source srcSet="/brand/portrait-clean.webp" type="image/webp" />
+                <img
+                  src="/brand/portrait-clean.png"
+                  alt={profile.name}
+                  width={1313}
+                  height={812}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto object-bottom scale-110"
+                />
+              </picture>
             </div>
             <h2 className="display text-white text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.92] tracking-[-0.03em]">
               Let's work

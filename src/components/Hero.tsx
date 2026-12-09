@@ -1,7 +1,6 @@
-import React, { useRef, useEffect } from "react";
-import { motion, useScroll, useVelocity, useSpring, useTransform } from "motion/react";
+import React, { useRef, useEffect, useState } from "react";
+import { motion, useScroll, useVelocity, useSpring } from "motion/react";
 import { profile } from "../data/site";
-import Magnetic from "./Magnetic";
 
 const EASE = [0.76, 0, 0.24, 1] as const;
 
@@ -9,7 +8,7 @@ const EASE = [0.76, 0, 0.24, 1] as const;
    Scroll-responsive continuous marquee track
    Animates continuously, accelerates when scrolling down, reverses when scrolling up
    -------------------------------------------------------------------------- */
-const ScrollResponsiveMarquee: React.FC = () => {
+const ScrollResponsiveMarquee: React.FC<{ active: boolean }> = ({ active }) => {
   const { scrollY } = useScroll();
   const scrollVelocity = useVelocity(scrollY);
   const smoothVelocity = useSpring(scrollVelocity, {
@@ -23,7 +22,8 @@ const ScrollResponsiveMarquee: React.FC = () => {
   const dir = useRef(-1);
 
   useEffect(() => {
-    let animId: number;
+    if (!active) return;
+    let animId = 0;
 
     const animate = () => {
       const v = smoothVelocity.get();
@@ -31,7 +31,7 @@ const ScrollResponsiveMarquee: React.FC = () => {
         dir.current = v > 0 ? -1 : 1;
       }
       const scrollBoost = (v / 800) * -1;
-      xPos.current += (baseSpeed + scrollBoost);
+      xPos.current += baseSpeed + scrollBoost;
 
       // Loop between 0% and -50%
       if (xPos.current <= -50) {
@@ -41,14 +41,14 @@ const ScrollResponsiveMarquee: React.FC = () => {
       }
 
       if (trackRef.current) {
-        trackRef.current.style.transform = `translateX(${xPos.current}%)`;
+        trackRef.current.style.transform = `translate3d(${xPos.current}%, 0, 0)`;
       }
       animId = requestAnimationFrame(animate);
     };
 
     animId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(animId);
-  }, [smoothVelocity]);
+  }, [active, smoothVelocity]);
 
   return (
     <div className="absolute inset-x-0 bottom-[24vh] sm:bottom-[22vh] md:bottom-2 z-20 pointer-events-none overflow-hidden select-none">
@@ -70,6 +70,20 @@ const ScrollResponsiveMarquee: React.FC = () => {
 };
 
 const Hero: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [heroVisible, setHeroVisible] = useState(true);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setHeroVisible(entry.isIntersecting),
+      { threshold: 0.01 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
     /* =========================================================================
        HERO — Dennis Snellenberg Signature Layout:
@@ -80,6 +94,7 @@ const Hero: React.FC = () => {
        - Giant responsive sliding typography
        ========================================================================= */
     <section
+      ref={sectionRef}
       id="top"
       className="sticky top-0 h-screen w-full flex flex-col justify-end overflow-hidden bg-[#999D9E] text-white select-none z-0"
     >
@@ -224,29 +239,32 @@ const Hero: React.FC = () => {
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.2, delay: 0.25, ease: EASE }}
+        transition={{ duration: 1.0, delay: 0.15, ease: EASE }}
         className="absolute inset-x-0 bottom-0 flex justify-center items-end pointer-events-none z-10 overflow-visible h-[82vh] sm:h-[86vh] md:h-[90vh] lg:h-[94vh]"
       >
-        <img
-          src="/brand/portrait-clean.png"
-          alt={`${profile.name}, ${profile.role}`}
-          width={1313}
-          height={812}
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-          className="h-full w-auto max-w-none object-contain object-bottom select-none drop-shadow-2xl origin-bottom"
-          style={{
-            /* Centered on the person with subtle leftward shift */
-            transform: "translateX(-7%) translateY(0px)",
-          }}
-        />
+        <picture className="h-full flex items-end justify-center">
+          <source srcSet="/brand/portrait-clean.webp" type="image/webp" />
+          <img
+            src="/brand/portrait-clean.png"
+            alt={`${profile.name}, ${profile.role}`}
+            width={1313}
+            height={812}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-auto max-w-none object-contain object-bottom select-none origin-bottom"
+            style={{
+              /* Centered on the person with subtle leftward shift */
+              transform: "translateX(-7%) translateY(0px)",
+            }}
+          />
+        </picture>
       </motion.div>
 
       {/* -----------------------------------------------------------------------
           SIGNATURE SCROLL-RESPONSIVE MARQUEE: IN FRONT of portrait (z-20)
           ----------------------------------------------------------------------- */}
-      <ScrollResponsiveMarquee />
+      <ScrollResponsiveMarquee active={heroVisible} />
     </section>
   );
 };

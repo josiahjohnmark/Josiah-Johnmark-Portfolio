@@ -238,21 +238,21 @@
           "id": "friends-list",
           "title": "Friends list",
           "caption": "In-game friends list with player avatars, online presence and friendship duration, on the game's wood-and-cream board panel.",
-          "src": "/images/ludo_nx/friends-list.png",
+          "src": "/images/ludo_nx/friends-list.webp",
           "shape": "phone"
         },
         {
           "id": "friend-requests",
           "title": "Friend requests",
           "caption": "Inbound requests with one-tap accept and decline.",
-          "src": "/images/ludo_nx/friend-requests.png",
+          "src": "/images/ludo_nx/friend-requests.webp",
           "shape": "phone"
         },
         {
           "id": "player-search",
           "title": "Player search",
           "caption": "Finding other players by username or player ID.",
-          "src": "/images/ludo_nx/player-search.png",
+          "src": "/images/ludo_nx/player-search.webp",
           "shape": "phone"
         },
         {
@@ -273,21 +273,21 @@
           "id": "device-framing",
           "title": "Device framing",
           "caption": "Layout checked against a modern handset — safe areas, notch clearance and thumb reach.",
-          "src": "/images/ludo_nx/device-framing.png",
+          "src": "/images/ludo_nx/device-framing.webp",
           "shape": "phone"
         },
         {
           "id": "key-art",
           "title": "Character & dice",
           "caption": "3D token character and engraved NX dice — modelled, textured and lit for key art.",
-          "src": "/images/ludo_nx/key-art.png",
+          "src": "/images/ludo_nx/key-art.webp",
           "shape": "square"
         },
         {
           "id": "brand-dice",
           "title": "Identity & dice system",
           "caption": "Visual identity, dual-tone dice models and modular board graphics.",
-          "src": "/images/ludo_nx/brand-dice.png",
+          "src": "/images/ludo_nx/brand-dice.webp",
           "shape": "square"
         }
       ]

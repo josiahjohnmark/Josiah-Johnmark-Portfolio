@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { nav, profile } from "../data/site";
-import { useBodyLock, useEscape } from "./primitives";
+import { Mark, useBodyLock, useEscape } from "./primitives";
 
 const EASE = [0.76, 0, 0.24, 1] as const;
 
@@ -51,10 +51,9 @@ const Nav: React.FC = () => {
             className="flex items-center gap-3 shrink-0 text-white/95 hover:text-white transition-opacity group"
             aria-label={`${profile.name} — back to top`}
           >
-            <img
-              src="/brand/jj-logo-clean.png"
-              alt={profile.name}
-              className="h-7 w-auto object-contain brightness-0 invert group-hover:scale-105 transition-transform"
+            <Mark
+              title={profile.name}
+              className="h-7 w-auto text-white group-hover:scale-105 transition-transform"
             />
             <span className="text-sm font-medium tracking-[0.01em]">
               © Code by {profile.name}
@@ -136,11 +135,7 @@ const Nav: React.FC = () => {
           >
             <div className="flex items-center justify-between pb-8 border-b border-white/10">
               <div className="flex items-center gap-3">
-                <img
-                  src="/brand/jj-logo-clean.png"
-                  alt={profile.name}
-                  className="h-6 w-auto object-contain brightness-0 invert"
-                />
+                <Mark title={profile.name} className="h-6 w-auto text-white" />
                 <span className="text-xs uppercase tracking-widest text-white/40">Navigation</span>
               </div>
               <button

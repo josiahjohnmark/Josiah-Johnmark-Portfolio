@@ -54,15 +54,18 @@ const About: React.FC = () => (
         <Reveal delay={0.1}>
           <div className="lg:sticky lg:top-[calc(var(--nav-h)+2.5rem)]">
             <div className="w-full max-w-[480px] lg:max-w-[540px] aspect-[4/5] mx-auto lg:mx-0 rounded-[2rem] overflow-hidden bg-[#999D9E] pt-10 px-2 flex items-end justify-center shadow-2xl border border-black/5">
-              <img
-                src="/brand/portrait-clean.png"
-                alt={`${profile.name} in the studio`}
-                width={700}
-                height={700}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto object-bottom select-none drop-shadow-2xl scale-[1.55] origin-bottom translate-y-[4px]"
-              />
+              <picture className="w-full flex items-end justify-center">
+                <source srcSet="/brand/portrait-clean.webp" type="image/webp" />
+                <img
+                  src="/brand/portrait-clean.png"
+                  alt={`${profile.name} in the studio`}
+                  width={1313}
+                  height={812}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto object-bottom select-none scale-[1.55] origin-bottom translate-y-[4px]"
+                />
+              </picture>
             </div>
           </div>
         </Reveal>
