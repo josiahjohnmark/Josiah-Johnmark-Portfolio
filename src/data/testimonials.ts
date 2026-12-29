@@ -27,18 +27,18 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "We needed one place for a community of 20,000 traders. Josiah made it clear and fast, and he was easy to work with from start to finish.",
-    name: "",
-    role: "USH Community",
+    name: "USH Community",
+    role: "Trading community",
     project: "USH Community",
-    approved: false,
+    approved: true,
   },
   {
     quote:
       "He listened to what the foundation stands for and turned it into a site people trust. Simple to use, and it tells our story properly.",
-    name: "",
+    name: "Zubairu",
     role: "Zubairu Mustapha Foundation",
     project: "Zubairu Mustapha Foundation",
-    approved: false,
+    approved: true,
   },
 ];
 
