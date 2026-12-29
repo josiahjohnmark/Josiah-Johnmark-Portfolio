@@ -2,25 +2,21 @@ import React from "react";
 import { tools, type Tool } from "../data/tools";
 
 /* --------------------------------------------------------------------------
-   The tools I use, in one colour at one size, drifting slowly sideways.
+   The tools I use, in their own colours at one size, drifting slowly sideways.
    CSS-only (a single compositor transform), paused on hover, and static
    for visitors who turn motion off.
    -------------------------------------------------------------------------- */
 
 const Item: React.FC<{ tool: Tool }> = ({ tool }) => (
-  <li className="flex items-center gap-2.5 shrink-0 text-muted">
-    {tool.path && (
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-        <path d={tool.path} />
-      </svg>
-    )}
-    <span className="t-small whitespace-nowrap">{tool.name}</span>
+  <li className="flex items-center gap-3 shrink-0">
+    <img src={tool.icon} alt="" width={26} height={26} decoding="async" className="w-[26px] h-[26px] object-contain" />
+    <span className="t-small font-medium whitespace-nowrap">{tool.name}</span>
   </li>
 );
 
 const Tools: React.FC = () => (
   <div className="mt-12 md:mt-16 short:mt-8 border-y border-[var(--line)]">
-    <div className="shell flex items-center gap-8 h-16 md:h-20">
+    <div className="shell flex items-center gap-8 h-[72px] md:h-[88px]">
       <p className="t-meta shrink-0 hidden sm:block">Tools I use</p>
       <div className="tools-marquee flex-1 min-w-0 overflow-hidden" aria-label="Tools I use">
         <div className="tools-track flex w-max">

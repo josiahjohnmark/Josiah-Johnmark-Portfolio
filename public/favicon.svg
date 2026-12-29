@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><style>
-.a{stop-color:#3a3a3a}.b{stop-color:#141414}.c{stop-color:#6d6b67}.d{stop-color:#8f8c86}
+.a{stop-color:#3f3f3f}.b{stop-color:#101010}.c{stop-color:#55524e}.d{stop-color:#6f6c67}
 @media (prefers-color-scheme:dark){.a{stop-color:#fff}.b{stop-color:#dedede}.c{stop-color:#8f8f8f}.d{stop-color:#6b6b6b}}
 </style><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="252.6" y1="300" x2="386.5" y2="346.5">
 <stop offset="0" class="a"/><stop offset=".54" class="b"/><stop offset=".54" class="c"/><stop offset="1" class="d"/></linearGradient>
