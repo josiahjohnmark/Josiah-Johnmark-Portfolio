@@ -3,9 +3,10 @@
    panel and the save endpoint. One definition, so the three cannot drift.
    ========================================================================== */
 
-export type SocialKey = "instagram" | "facebook" | "x" | "github" | "linkedin";
+export type SocialKey = "youtube" | "instagram" | "facebook" | "x" | "github" | "linkedin";
 
 export const SOCIAL_KEYS: SocialKey[] = [
+  "youtube",
   "instagram",
   "facebook",
   "x",

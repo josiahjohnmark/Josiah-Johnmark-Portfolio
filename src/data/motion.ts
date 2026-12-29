@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Motion work. Files live in /public/motion (720p H.264, fast-start) with a
+   poster frame in /public/motion/posters. Order here is display order:
+   the strongest brand pieces lead.
+   ========================================================================== */
+
+export type MotionCategory = "Brand" | "Tech & SaaS" | "Identity & Type";
+
+export type MotionPiece = {
+  slug: string;
+  title: string;
+  /** One-line description shown under the title */
+  line: string;
+  category: MotionCategory;
+  /** Width / height of the source video */
+  aspect: "9/16" | "4/5" | "16/9";
+  /** Brand concepts are unofficial spec work, labelled as such */
+  concept?: boolean;
+};
+
+/** Second the poster frame was taken from; inline previews start here so a
+    card never opens on a blank intro frame. */
+export const posterTime: Record<string, number> = {
+  "nike-air": 3.8,
+  "porsche-911-gt3": 11.0,
+  "omega-speedmaster": 11.0,
+  "spotify-motion": 8.2,
+  "galaxy-s26-a": 5.2,
+  "figma-concept": 11.8,
+  "notion-saas": 8.8,
+  "linear-one-bug": 10.1,
+  "vercel-saas": 13.8,
+  "uber-eats": 21.7,
+  "teenage-engineering": 6.3,
+  "raycast": 13.8,
+  "linear-app": 13.8,
+  "galaxy-s26-b": 1.0,
+  "galaxy-s26-c": 1.0,
+  "figma-saas": 11.3,
+  "hook-finder": 13.7,
+  "sync-kinetic-type": 3.4,
+  "liquid-glass-lab": 9.8,
+  "updraft-identity": 6.0,
+  "jj-mark": 17.9,
+  "johnmark-studio-promo": 4.1,
+  "selah-app": 1.6,
+  "hi-im-josiah": 11.0,
+};
+
+export const motionPieces: MotionPiece[] = [
+  { slug: "nike-air", title: "Nike Air", line: "Product launch film", category: "Brand", aspect: "9/16", concept: true },
+  { slug: "figma-concept", title: "Figma", line: "Design-system brand film", category: "Tech & SaaS", aspect: "9/16", concept: true },
+  { slug: "porsche-911-gt3", title: "Porsche 911 GT3", line: "Automotive spot", category: "Brand", aspect: "9/16", concept: true },
+  { slug: "notion-saas", title: "Notion", line: "SaaS product promo", category: "Tech & SaaS", aspect: "9/16", concept: true },
+  { slug: "omega-speedmaster", title: "Omega Speedmaster", line: "Luxury product film", category: "Brand", aspect: "9/16", concept: true },
+  { slug: "linear-one-bug", title: "Linear — One Bug", line: "Product story, bug to merge", category: "Tech & SaaS", aspect: "4/5", concept: true },
+  { slug: "spotify-motion", title: "Spotify", line: "App UI motion", category: "Brand", aspect: "9/16", concept: true },
+  { slug: "vercel-saas", title: "Vercel", line: "Developer platform promo", category: "Tech & SaaS", aspect: "9/16", concept: true },
+  { slug: "galaxy-s26-a", title: "Galaxy S26 Ultra — Night", line: "Camera feature film", category: "Brand", aspect: "9/16", concept: true },
+  { slug: "raycast", title: "Raycast", line: "Productivity app walkthrough", category: "Tech & SaaS", aspect: "9/16", concept: true },
+  { slug: "uber-eats", title: "Uber Eats", line: "Narrative app story", category: "Brand", aspect: "9/16", concept: true },
+  { slug: "teenage-engineering", title: "Teenage Engineering", line: "Hardware product film", category: "Brand", aspect: "9/16", concept: true },
+  { slug: "linear-app", title: "Linear", line: "SaaS feature promo", category: "Tech & SaaS", aspect: "9/16", concept: true },
+  { slug: "galaxy-s26-b", title: "Galaxy S26 Ultra — Armor", line: "Industrial design film", category: "Brand", aspect: "9/16", concept: true },
+  { slug: "galaxy-s26-c", title: "Galaxy S26 — Privacy", line: "Feature film", category: "Brand", aspect: "9/16", concept: true },
+  { slug: "figma-saas", title: "Figma — Canvas to Product", line: "SaaS product promo", category: "Tech & SaaS", aspect: "9/16", concept: true },
+  { slug: "hook-finder", title: "Hook Finder", line: "YouTube Studio feature concept", category: "Tech & SaaS", aspect: "16/9", concept: true },
+  { slug: "selah-app", title: "Selah", line: "App launch film — my own product", category: "Tech & SaaS", aspect: "9/16" },
+  { slug: "sync-kinetic-type", title: "SYNC", line: "Kinetic typography", category: "Identity & Type", aspect: "9/16" },
+  { slug: "liquid-glass-lab", title: "Liquid Glass Lab", line: "Material & type study", category: "Identity & Type", aspect: "9/16" },
+  { slug: "updraft-identity", title: "Updraft", line: "Brand identity reveal", category: "Identity & Type", aspect: "9/16" },
+  { slug: "jj-mark", title: "JJ Mark", line: "Logo construction", category: "Identity & Type", aspect: "9/16" },
+  { slug: "johnmark-studio-promo", title: "JOHNMARK Studio", line: "Studio promo", category: "Identity & Type", aspect: "9/16" },
+];
+
+export const MOTION_CATEGORIES: ("All" | MotionCategory)[] = [
+  "All",
+  "Brand",
+  "Tech & SaaS",
+  "Identity & Type",
+];
+
+export const motionSrc = (slug: string) => `/motion/${slug}.mp4`;
+export const motionPoster = (slug: string) => `/motion/posters/${slug}.webp`;
+
+/** Personal intro, shown in About rather than the work grid */
+export const introPiece: MotionPiece = {
+  slug: "hi-im-josiah",
+  title: "Hi, I'm Josiah",
+  line: "Personal intro film",
+  category: "Identity & Type",
+  aspect: "9/16",
+};

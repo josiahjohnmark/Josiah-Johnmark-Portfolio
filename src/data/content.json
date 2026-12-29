@@ -2,11 +2,11 @@
   "profile": {
     "name": "Josiah Johnmark",
     "initials": "JJ",
-    "role": "Game Developer & UI/UX Designer",
-    "statement": "I build interactive products — games, apps and interfaces — and carry them from the first sketch through to a shipped build.",
-    "location": "Nigeria · Working remotely",
+    "role": "Motion Designer & Creative Developer",
+    "statement": "I make brands move and build the products behind them: launch films, brand motion and kinetic type, plus the websites, apps and games they live in.",
+    "location": "Nigeria · Working with clients worldwide",
     "available": true,
-    "availableLabel": "Available for work",
+    "availableLabel": "Available for freelance",
     "email": "josiahjohnmark9@gmail.com",
     "phoneDisplay": "+234 703 322 3491",
     "whatsapp": "https://wa.me/2347033223491",
@@ -14,6 +14,11 @@
     "telegramHandle": "@josiahjohnmark9"
   },
   "socials": [
+    {
+      "key": "youtube",
+      "label": "YouTube",
+      "url": null
+    },
     {
       "key": "instagram",
       "label": "Instagram",
@@ -37,42 +42,34 @@
     {
       "key": "linkedin",
       "label": "LinkedIn",
-      "url": null
+      "url": "https://www.linkedin.com/in/josiah-johnmark-310588316/"
     }
   ],
   "resumeUrl": null,
   "about": {
     "paragraphs": [
-      "I have always been interested in making things.",
-      "I'm Josiah Nanjul Johnmark — also known online as JosyArt (Josy Art / Jossey Art), JMark (Josy JMark), and Jay Jay. My journey started with more than seven years of traditional pencil art and gradually expanded into photography, digital art, UI/UX and software development. What connects all of it is simple: I like seeing ideas come to life.",
-      "I enjoy taking something from imagination to something real — designing it, building it, experimenting with it and refining it along the way. That same process shapes how I learn: I research deeply, explore different approaches, learn through building and improve from every mistake.",
-      "Today I am focused on game development and creative technology, combining my background in art, design and development to create interactive experiences. Ludo NX is one example of that approach, bringing those disciplines together in a single project."
+      "I started with a pencil.",
+      "For more than seven years I drew portraits from observation. That led to digital design, then motion, then code. Now I do all of it: I shape the idea, animate it, and build the product it lives in.",
+      "I use AI tools where they save time, in research, iteration and code, and keep every frame and layout art-directed by hand. Clients get speed without the work looking generic.",
+      "Alongside client work I build my own products, including the mobile game Ludo NX and the Selah app, and I run a YouTube channel about design and motion."
     ],
-    "closing": "I am still learning. Still experimenting. Still building.",
+    "closing": "Ideas, made real, and made to move.",
     "facts": [
       {
-        "label": "Foundation",
-        "value": "7+ years traditional art"
-      },
-      {
         "label": "Focus",
-        "value": "Games & product design"
-      },
-      {
-        "label": "Flagship",
-        "value": "Ludo NX"
+        "value": "Motion design · Creative development"
       },
       {
         "label": "Based in",
-        "value": "Nigeria, remote"
+        "value": "Nigeria, working remotely"
       },
       {
-        "label": "Artistic moniker",
-        "value": "JosyArt · Josy Art · Jossey Art"
+        "label": "Shipped",
+        "value": "Ludo NX · 3 live client sites"
       },
       {
-        "label": "Also known as",
-        "value": "Josiah Nanjul Johnmark · JMark · Josy JMark · Johnmar · Jay Jay"
+        "label": "Foundation",
+        "value": "7+ years traditional art"
       }
     ]
   },
@@ -92,43 +89,40 @@
   ],
   "capabilities": [
     {
-      "title": "Game Development",
-      "body": "Gameplay systems, turn logic, dice physics, AI opponents, progression loops and in-game economies. Built in Unity on modular, event-driven C#.",
+      "title": "Motion design",
+      "body": "Launch films, product promos, idents and kinetic type for web and social.",
       "tools": [
-        "Unity",
-        "C#",
-        "Game systems",
-        "Mobile builds"
+        "Remotion",
+        "Premiere Pro",
+        "DaVinci Resolve"
       ]
     },
     {
-      "title": "Product & UI/UX Design",
-      "body": "Interface design from research through to handoff — flows, wireframes, design systems, mobile ergonomics and interaction states that hold up in production.",
-      "tools": [
-        "Figma",
-        "Design systems",
-        "Prototyping",
-        "Mobile UX"
-      ]
-    },
-    {
-      "title": "Web & App Development",
-      "body": "Responsive, accessible front-ends for clients and organisations. Clean component architecture, fast loads, and layouts that work on every screen.",
+      "title": "Websites & apps",
+      "body": "Fast, considered websites and apps, designed and built end to end.",
       "tools": [
         "React",
         "TypeScript",
         "Tailwind CSS",
-        "Git"
+        "Vercel"
       ]
     },
     {
-      "title": "Visual & 3D",
-      "body": "Brand identity, 3D modelling, texturing and rendering for game assets and key art — grounded in seven years of drawing from observation.",
+      "title": "Games",
+      "body": "Mobile games in Unity: systems, interface and art. Ludo NX is in early access on Google Play.",
       "tools": [
-        "Blender",
-        "Photoshop",
-        "Illustration",
-        "Key art"
+        "Unity",
+        "C#",
+        "Blender"
+      ]
+    },
+    {
+      "title": "Interface & brand",
+      "body": "Interfaces, design systems and identities that hold up once they ship.",
+      "tools": [
+        "Figma",
+        "Prototyping",
+        "Identity"
       ]
     }
   ],
@@ -139,7 +133,7 @@
       "title": "Ludo NX",
       "kind": "Game",
       "year": "2026",
-      "summary": "A mobile board game that rebuilds Ludo as a modern product — gameplay systems, player progression, customisation and an in-game economy, wrapped in a premium board-game look. Currently in active development: an early build is on Google Play while I debug and finish the remaining features.",
+      "summary": "A modern take on Ludo for mobile: online play, player progression, customisation and an in-game economy, with a premium board-game look. Early access is live on Google Play.",
       "role": "Game developer · UI/UX designer · Visual designer",
       "tools": [
         "Unity",
@@ -150,8 +144,8 @@
       "platform": "Android (Google Play)",
       "liveUrl": "https://play.google.com/store/apps/details?id=com.ludonx.game",
       "liveLabel": "Google Play · early access, in development",
-      "cover": "/images/projects/ludo_nx/ludo_nx_logo.png",
-      "coverFit": "contain",
+      "cover": "/images/ludo_nx/key-art.webp",
+      "coverFit": "cover",
       "coverTone": "#1b2230",
       "sections": [
         {
@@ -298,7 +292,7 @@
       "title": "Selah",
       "kind": "Mobile app",
       "year": "2026",
-      "summary": "A quiet Bible reading and reflection app. Careful typography, unhurried pacing, daily devotionals and verse bookmarking — designed to be calm rather than busy.",
+      "summary": "A calm Bible reading and reflection app with careful typography, daily devotionals and verse bookmarks.",
       "role": "Mobile developer · UI/UX designer",
       "tools": [
         "Figma",
@@ -306,9 +300,9 @@
         "Typography"
       ],
       "platform": "Mobile",
-      "cover": "/images/thumbnails/selah_thumbnail.png",
-      "coverFit": "contain",
-      "coverTone": "#141416",
+      "cover": "/motion/posters/selah-app.webp",
+      "coverFit": "cover",
+      "coverTone": "#f2f5eb",
       "sections": [
         {
           "heading": "Overview",
@@ -325,9 +319,9 @@
       "id": "dakar-dapper",
       "index": "03",
       "title": "Dakar Dapper",
-      "kind": "Client — luxury menswear & e-commerce",
+      "kind": "Client · Fashion e-commerce",
       "year": "2026",
-      "summary": "The digital storefront for an editorial menswear and accessories brand curated in Lagos and delivering across Nigeria — catalog browsing, cart and wishlist workflows, and a multi-domain network.",
+      "summary": "The online store for a Lagos menswear and accessories label: catalogue, cart, wishlist and nationwide delivery.",
       "role": "UI/UX design · Web & e-commerce development",
       "tools": [
         "E-Commerce",
@@ -347,8 +341,8 @@
           "url": "https://www.dakardapper.shop/"
         }
       ],
-      "cover": "/images/projects/dakar-dapper/dakar_dapper_logo.jpeg",
-      "coverFit": "contain",
+      "cover": "/images/projects/dakar-dapper/site.webp",
+      "coverFit": "cover",
       "coverTone": "#EAEAE6",
       "sections": [
         {
@@ -369,9 +363,9 @@
       "id": "ush-community",
       "index": "04",
       "title": "USH Community",
-      "kind": "Client — trading & finance",
+      "kind": "Client · Trading community",
       "year": "2026",
-      "summary": "The public platform for a trading community of more than 20,000 members — market insights, education, analysis, mentorship and resources in one place.",
+      "summary": "The public platform for a trading community of 20,000+ members, bringing insights, education and mentorship into one place.",
       "role": "UI/UX design · Web development · Visual design",
       "tools": [
         "React",
@@ -380,8 +374,8 @@
       ],
       "platform": "Web & mobile",
       "liveUrl": "https://www.ushcommunity.com/",
-      "cover": "/images/projects/ush/ush_logo.jpeg",
-      "coverFit": "contain",
+      "cover": "/images/projects/ush/site.webp",
+      "coverFit": "cover",
       "coverTone": "#000000",
       "sections": [
         {
@@ -398,9 +392,9 @@
       "id": "zubairu-mustapha-foundation",
       "index": "05",
       "title": "Zubairu Mustapha Foundation",
-      "kind": "Client — nonprofit",
+      "kind": "Client · Nonprofit",
       "year": "2026",
-      "summary": "The digital home of an NGO working to empower the boy child across Taraba State, Nigeria — mission, programmes and impact, presented clearly.",
+      "summary": "The website of a foundation empowering the boy child across Taraba State, presenting its mission, programmes and impact clearly.",
       "role": "UI/UX design · Web development · Visual design",
       "tools": [
         "Web development",
@@ -409,8 +403,8 @@
       ],
       "platform": "Web",
       "liveUrl": "https://zubairumustaphafoundation.org/",
-      "cover": "/images/projects/zmf/zmf_foundation_website.svg",
-      "coverFit": "contain",
+      "cover": "/images/projects/zmf/site.webp",
+      "coverFit": "cover",
       "coverTone": "#004aad",
       "sections": [
         {

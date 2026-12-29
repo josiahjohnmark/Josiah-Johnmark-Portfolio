@@ -38,8 +38,8 @@ export const explorations = content.explorations;
 /* Navigation is tied to the section ids in the markup, so it stays in code —
    editing it in a CMS could only ever break the anchors. */
 export const nav = [
-  { href: "#work", label: "Work" },
+  { href: "#motion", label: "Motion" },
+  { href: "#projects", label: "Projects" },
+  { href: "#services", label: "Services" },
   { href: "#about", label: "About" },
-  { href: "#capabilities", label: "Capabilities" },
-  { href: "#contact", label: "Contact" },
 ];

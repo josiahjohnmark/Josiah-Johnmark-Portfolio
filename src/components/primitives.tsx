@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
 import { MARK_PATH, MARK_VIEWBOX } from "../brand-mark";
 
 /* --------------------------------------------------------------------------
@@ -21,60 +20,6 @@ export const Mark: React.FC<{ className?: string; title?: string }> = ({
 );
 
 /* --------------------------------------------------------------------------
-   Reveal — smooth text/element reveal on scroll. Uses clip-path for a more
-   editorial feel instead of simple opacity fades.
-   -------------------------------------------------------------------------- */
-export const Reveal: React.FC<{
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-  as?: "div" | "section" | "li" | "article";
-}> = ({ children, delay = 0, className = "", as = "div" }) => {
-  const reduced = useReducedMotion();
-  const Tag = motion[as] as typeof motion.div;
-
-  if (reduced) {
-    const Plain = as as React.ElementType;
-    return <Plain className={className}>{children}</Plain>;
-  }
-
-  return (
-    <Tag
-      className={className}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15, margin: "0px 0px -5% 0px" }}
-      transition={{ duration: 1, delay, ease: [0.76, 0, 0.24, 1] }}
-    >
-      {children}
-    </Tag>
-  );
-};
-
-/* --------------------------------------------------------------------------
-   SectionHeading — minimalist: index line, then a big serif title.
-   -------------------------------------------------------------------------- */
-export const SectionHeading: React.FC<{
-  index: string;
-  title: string;
-  lede?: string;
-  id?: string;
-}> = ({ index, title, lede, id }) => (
-  <header className="mb-14 md:mb-20">
-    <Reveal>
-      <div className="flex items-center gap-4 mb-6">
-        <span className="rule-index">{index}</span>
-        <span className="h-px flex-1 bg-[var(--line)]" aria-hidden="true" />
-      </div>
-      <h2 id={id} className="h-section text-ink">
-        {title}
-      </h2>
-      {lede && <p className="lede mt-6 max-w-2xl">{lede}</p>}
-    </Reveal>
-  </header>
-);
-
-/* --------------------------------------------------------------------------
    Social icons — inline SVG, no library weight
    -------------------------------------------------------------------------- */
 export const SocialGlyph: React.FC<{ name: string; size?: number }> = ({
@@ -90,6 +35,12 @@ export const SocialGlyph: React.FC<{ name: string; size?: number }> = ({
   };
 
   switch (name) {
+    case "youtube":
+      return (
+        <svg {...common} fill="currentColor">
+          <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z" />
+        </svg>
+      );
     case "github":
       return (
         <svg {...common} fill="currentColor">
@@ -194,3 +145,21 @@ export function useEscape(active: boolean, onEscape: () => void) {
     return () => window.removeEventListener("keydown", onKey);
   }, [active, onEscape]);
 }
+
+/* --------------------------------------------------------------------------
+   SectionHead — every section opens the same way: a quiet label on the
+   left, the title and an optional line on the right. Same grid everywhere.
+   -------------------------------------------------------------------------- */
+export const SectionHead: React.FC<{
+  label: string;
+  title: string;
+  children?: React.ReactNode;
+}> = ({ label, title, children }) => (
+  <header className="grid md:grid-cols-12 gap-x-8 gap-y-3 mb-10 md:mb-14">
+    <p className="t-meta md:col-span-3 md:pt-2">{label}</p>
+    <div className="md:col-span-9">
+      <h2 className="t-title max-w-[26ch]">{title}</h2>
+      {children && <div className="t-small text-muted mt-3 max-w-[58ch]">{children}</div>}
+    </div>
+  </header>
+);

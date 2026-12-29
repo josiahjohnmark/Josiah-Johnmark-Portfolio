@@ -12,3 +12,6 @@ drawings and art/
 
 # Working source, not site assets (29MB of originals and zips)
 /ludo_nx/
+
+# Local analytics written by the dev server
+.data/

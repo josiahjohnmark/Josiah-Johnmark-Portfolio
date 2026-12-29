@@ -144,7 +144,7 @@ function adminRoute(): Plugin {
  * Injects clean, semantic HTML from src/data/content.json into dist/index.html
  * at build time so search engines, social scrapers, and AI crawlers index the
  * full portfolio without waiting for client-side React hydration. React replaces
- * #root immediately on mount.
+ * #root on mount; the copy is visually hidden so it never flashes on screen.
  */
 function seoFallback(): Plugin {
   const esc = (s: unknown): string =>
@@ -204,7 +204,9 @@ function seoFallback(): Plugin {
         )
         .join('');
 
-      const fallback = `<div style="background:#1C1D20;color:#F1F1F1;min-height:100vh;padding:2rem;font-family:Manrope,system-ui,sans-serif">
+      /* Visually hidden: crawlers read it, people never see unstyled text
+         flash before React replaces #root. */
+      const fallback = `<div style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">
         <header><p>${esc(data.profile?.name)} — ${esc(data.profile?.role)}</p></header>
         <main>
           <section>
