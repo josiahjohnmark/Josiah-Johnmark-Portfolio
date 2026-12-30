@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import {
   MOTION_CATEGORIES,
   motionPieces,
-  motionPoster,
+  motionPoster, motionPosterSet,
   motionSrc,
   posterTime,
   type MotionPiece,
@@ -13,12 +13,14 @@ import { SectionHead } from "./primitives";
 const FIRST = 8;
 
 export const MotionCard: React.FC<{ piece: MotionPiece; onOpen: () => void }> = ({ piece, onOpen }) => (
-  <button type="button" onClick={onOpen} className="group block w-full text-left" aria-label={`Play ${piece.title} with sound`}>
+  <button type="button" onClick={onOpen} className="group block w-full text-left">
     <div className="media relative aspect-[9/16] bg-black">
       <InViewVideo
         src={motionSrc(piece.slug)}
         poster={motionPoster(piece.slug)}
-          start={posterTime[piece.slug]}
+        posterSet={motionPosterSet(piece.slug)}
+        posterSizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 47vw"
+        start={posterTime[piece.slug]}
         alt={`${piece.title}, ${piece.line}`}
         fit={piece.aspect === "9/16" ? "object-cover" : "object-contain"}
         className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-90"
@@ -26,6 +28,7 @@ export const MotionCard: React.FC<{ piece: MotionPiece; onOpen: () => void }> = 
     </div>
     <p className="mt-3 t-small font-medium leading-snug">{piece.title}</p>
     <p className="t-meta">{piece.line}</p>
+    <span className="sr-only">Play with sound</span>
   </button>
 );
 
@@ -65,7 +68,7 @@ const MotionWork: React.FC<{ onOpen: (list: MotionPiece[], index: number) => voi
                   filter === c ? "text-fg border-fg" : "text-muted border-transparent hover:text-fg"
                 }`}
               >
-                {c} <span className="text-faint tabular-nums">{count(c)}</span>
+                {c} <span className="text-muted tabular-nums">{count(c)}</span>
               </button>
             ))}
           </div>

@@ -13,8 +13,8 @@ const Hero: React.FC = () => (
       <div className="md:col-span-5 lg:col-span-4">
         <div className="border-b border-[var(--line)] flex justify-center">
           <img
-            src="/brand/portrait-cut-620.webp"
-            srcSet="/brand/portrait-cut-620.webp 620w, /brand/portrait-cut.webp 941w"
+            src="/brand/portrait-cut-720.webp"
+            srcSet="/brand/portrait-cut-720.webp 720w, /brand/portrait-cut.webp 941w"
             sizes="(min-width: 768px) 420px, 90vw"
             alt={`${profile.name}, motion designer and developer`}
             width={941}

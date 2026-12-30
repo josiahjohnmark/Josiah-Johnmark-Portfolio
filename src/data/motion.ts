@@ -83,6 +83,14 @@ export const MOTION_CATEGORIES: ("All" | MotionCategory)[] = [
 export const motionSrc = (slug: string) => `/motion/${slug}.mp4`;
 export const motionPoster = (slug: string) => `/motion/posters/${slug}.webp`;
 
+/** Poster widths [small, full], for srcset; small copies live in posters/sm/ */
+const posterWidths: Record<string, [number, number]> = {"figma-concept": [360, 540], "figma-saas": [360, 540], "galaxy-s26-a": [360, 540], "galaxy-s26-b": [360, 540], "galaxy-s26-c": [360, 540], "hi-im-josiah": [360, 540], "hook-finder": [640, 960], "jj-mark": [360, 540], "johnmark-studio-promo": [360, 540], "linear-app": [360, 540], "linear-one-bug": [360, 540], "liquid-glass-lab": [360, 540], "nike-air": [360, 540], "notion-saas": [360, 540], "omega-speedmaster": [360, 540], "porsche-911-gt3": [360, 540], "raycast": [360, 540], "selah-app": [360, 540], "spotify-motion": [360, 540], "sync-kinetic-type": [360, 540], "teenage-engineering": [360, 540], "uber-eats": [360, 540], "updraft-identity": [360, 540], "vercel-saas": [360, 540]};
+
+export const motionPosterSet = (slug: string) => {
+  const w = posterWidths[slug];
+  return w ? `/motion/posters/sm/${slug}.webp ${w[0]}w, /motion/posters/${slug}.webp ${w[1]}w` : undefined;
+};
+
 /** Personal intro, shown in About rather than the work grid */
 export const introPiece: MotionPiece = {
   slug: "hi-im-josiah",

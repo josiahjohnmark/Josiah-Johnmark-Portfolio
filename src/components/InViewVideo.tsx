@@ -49,9 +49,12 @@ const InViewVideo: React.FC<{
   fit?: string;
   /** Load straight away rather than on approach */
   eager?: boolean;
+  /** Responsive poster sources */
+  posterSet?: string;
+  posterSizes?: string;
   /** Second to start from, matching the poster frame */
   start?: number;
-}> = ({ src, poster, alt, className = "relative", fit = "object-cover", eager = false, start = 0 }) => {
+}> = ({ src, poster, alt, className = "relative", fit = "object-cover", eager = false, start = 0, posterSet, posterSizes }) => {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -81,6 +84,8 @@ const InViewVideo: React.FC<{
     <div className={className}>
       <img
         src={poster}
+        srcSet={posterSet}
+        sizes={posterSet ? posterSizes : undefined}
         alt={alt}
         loading={eager ? "eager" : "lazy"}
         fetchPriority={eager ? "high" : "auto"}

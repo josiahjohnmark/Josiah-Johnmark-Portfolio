@@ -8,6 +8,14 @@ import { SectionHead } from "./primitives";
 /* Projects with a launch film play it as their cover */
 const coverFilm: Record<string, string> = { selah: "selah-app" };
 
+/* Smaller copies of cover images for phones */
+const coverSet: Record<string, string> = {
+  "/images/ludo_nx/key-art.webp": "/images/ludo_nx/key-art-900.webp 900w, /images/ludo_nx/key-art.webp 1254w",
+  "/images/projects/dakar-dapper/site.webp": "/images/projects/dakar-dapper/site-720.webp 720w, /images/projects/dakar-dapper/site.webp 1440w",
+  "/images/projects/ush/site.webp": "/images/projects/ush/site-720.webp 720w, /images/projects/ush/site.webp 1440w",
+  "/images/projects/zmf/site.webp": "/images/projects/zmf/site-720.webp 720w, /images/projects/zmf/site.webp 1440w",
+};
+
 const linkLabel = (p: Project) => (p.liveUrl?.includes("play.google") ? "Google Play" : "Visit site");
 
 const Cover: React.FC<{ project: Project }> = ({ project }) => {
@@ -27,6 +35,8 @@ const Cover: React.FC<{ project: Project }> = ({ project }) => {
         project.cover && (
           <img
             src={project.cover}
+            srcSet={coverSet[project.cover]}
+            sizes="(min-width: 768px) 60vw, 100vw"
             alt={`${project.title} — screenshot`}
             loading="lazy"
             decoding="async"
