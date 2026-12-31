@@ -1,0 +1,32 @@
+# Josiah Johnmark
+
+> Josiah Johnmark (Josiah Nanjul Johnmark, also known as JosyArt) is a Nigerian motion designer, UI/UX designer and developer. He makes motion graphics and edits video for brands, and designs and builds websites, apps and games, including the mobile game Ludo NX. He started as a pencil portrait artist.
+
+- Website: https://www.josiahjohnmark.tech/
+- Based in: Nigeria, working with clients worldwide
+- Available for: freelance motion design, video editing, UI/UX design, and website, app and game development
+- Contact: josiahjohnmark9@gmail.com
+
+## What he does
+
+- Motion design and video editing: motion graphics, product promos, brand films and kinetic type for web and social. Tools: Premiere Pro, DaVinci Resolve, CapCut, Blender, Rive, Remotion.
+- UI/UX design: interfaces, design systems and brand identities. Tools: Figma, Canva.
+- Websites and apps: designed and built end to end. Tools: React, TypeScript, Tailwind CSS, Three.js, Vercel.
+- Games: mobile games in Unity and Unreal Engine, covering systems, interface and art.
+- Drawing: more than seven years of traditional pencil portraits.
+
+## Selected work
+
+- Ludo NX: a modern mobile Ludo game with online play, progression and customisation. Early access on Google Play: https://play.google.com/store/apps/details?id=com.ludonx.game
+- Selah: a Bible reading and reflection app (his own product).
+- Dakar Dapper: online store for a Lagos menswear and accessories label (client): https://www.dakardapper.com/
+- USH Community: platform for a trading community of 20,000+ members (client): https://www.ushcommunity.com/
+- Zubairu Mustapha Foundation: website for a foundation supporting the boy child in Taraba State (client): https://zubairumustaphafoundation.org/
+- Motion portfolio: 23 films, including brand concepts for Nike, Porsche, Omega and Spotify, and product films for tech and SaaS products. Brand pieces are unofficial concept work.
+
+## Profiles
+
+- LinkedIn: https://www.linkedin.com/in/josiah-johnmark-310588316/
+- Instagram: https://www.instagram.com/josiah_johnmark/
+- X: https://x.com/josiahjohnmark
+- Facebook: https://www.facebook.com/josiahjohnmark

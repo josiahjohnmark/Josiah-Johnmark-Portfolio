@@ -211,6 +211,7 @@ function seoFallback(): Plugin {
         <main>
           <section>
             <h1>${esc(data.profile?.name)} — ${esc(data.profile?.role)}</h1>
+            <p>Josiah Johnmark (Josiah Nanjul Johnmark, also known as JosyArt) is a Nigerian motion designer, UI/UX designer and developer. He makes motion graphics and edits video for brands, and designs and builds websites, apps and games, including the mobile game Ludo NX. He started as a pencil portrait artist.</p>
             <p>${esc(data.profile?.statement)}</p>
             <p>${esc(data.profile?.location)}</p>
           </section>
