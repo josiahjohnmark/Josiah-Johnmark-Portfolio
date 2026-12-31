@@ -13,7 +13,7 @@ const Contact: React.FC = () => (
         <p className="t-meta md:col-span-3 md:pt-3">Contact</p>
         <div className="md:col-span-9">
           <p className="t-title text-muted max-w-[32ch]">
-            Launch film, website, app or game? Tell me what you're building and when you need it.
+            Video, website, app or game? Tell me what you need and when.
           </p>
           <a
             href={`mailto:${profile.email}`}

@@ -7,6 +7,7 @@ import Nav from "./components/Nav";
 import Projects from "./components/Projects";
 import Services from "./components/Services";
 import Testimonials from "./components/Testimonials";
+import Tools from "./components/Tools";
 import VideoViewer from "./components/VideoViewer";
 import { introPiece, motionPieces, type MotionPiece } from "./data/motion";
 
@@ -36,11 +37,12 @@ export default function App() {
     <>
       <Nav />
       <main>
-        <Hero />
+        <Hero onOpen={(slug) => openVideo(motionPieces, motionPieces.findIndex((p) => p.slug === slug))} />
         <MotionWork onOpen={openVideo} />
         <Projects />
         <Testimonials />
         <Services />
+        <Tools />
         <About onPlayIntro={() => openVideo([introPiece], 0)} />
       </main>
       <Contact />

@@ -1,6 +1,22 @@
 import React, { useEffect, useState } from "react";
-import { nav, profile } from "../data/site";
+import { nav, profile, socials } from "../data/site";
 import { Mark, useEscape, useScrolled } from "./primitives";
+
+/* Two lines that fold into an × */
+const MenuIcon: React.FC<{ open: boolean }> = ({ open }) => (
+  <span className="relative block w-[22px] h-[10px]" aria-hidden="true">
+    <span
+      className={`absolute left-0 right-0 h-[1.5px] bg-fg rounded-full transition-transform duration-200 ${
+        open ? "top-[4px] rotate-45" : "top-0"
+      }`}
+    />
+    <span
+      className={`absolute left-0 right-0 h-[1.5px] bg-fg rounded-full transition-transform duration-200 ${
+        open ? "top-[4px] -rotate-45" : "top-[8.5px]"
+      }`}
+    />
+  </span>
+);
 
 const Nav: React.FC = () => {
   const [open, setOpen] = useState(false);
@@ -14,7 +30,8 @@ const Nav: React.FC = () => {
   }, [open]);
   useEscape(open, () => setOpen(false));
 
-  const links = [...nav, { href: "#contact", label: "Contact" }];
+  const close = () => setOpen(false);
+  const links = socials.filter((s) => s.url);
 
   return (
     <header
@@ -24,57 +41,84 @@ const Nav: React.FC = () => {
       style={{ height: "var(--nav-h)" }}
     >
       <nav className="shell h-full flex items-center justify-between" aria-label="Primary">
-        <a href="#top" className="flex items-center gap-2.5 min-h-11" onClick={() => setOpen(false)}>
+        <a href="#top" className="flex items-center gap-2.5 min-h-11" onClick={close}>
           <Mark title={profile.name} className="h-5" />
-          <span className="t-small font-medium">{profile.name}</span>
+          <span className="hidden md:inline t-small font-medium">{profile.name}</span>
         </a>
 
-        <ul className="hidden md:flex items-center gap-8">
-          {links.map((item) => (
-            <li key={item.href}>
-              <a href={item.href} className="t-small text-muted hover:text-fg transition-colors py-2">
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="flex items-center gap-2 md:gap-8">
+          <ul className="hidden md:flex items-center gap-8">
+            {nav.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} className="t-small text-muted hover:text-fg transition-colors py-2">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="md:hidden t-small min-h-11 -mr-2 px-2"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-        >
-          {open ? "Close" : "Menu"}
-        </button>
+          <a
+            href="#contact"
+            onClick={close}
+            className="inline-flex items-center h-9 px-4 rounded-full bg-fg text-bg t-small font-medium transition-opacity hover:opacity-85"
+          >
+            Get in touch
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="md:hidden w-11 h-11 -mr-2.5 flex items-center justify-center"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            <MenuIcon open={open} />
+          </button>
+        </div>
       </nav>
 
       {open && (
         <div
           id="mobile-menu"
-          className="md:hidden fixed inset-x-0 bottom-0 bg-bg overflow-y-auto"
+          className="menu-in md:hidden fixed inset-x-0 bottom-0 bg-bg overflow-y-auto flex flex-col"
           style={{ top: "var(--nav-h)" }}
         >
-          <ul className="shell pt-4 pb-10">
-            {links.map((item) => (
-              <li key={item.href} className="rule">
+          <ul className="shell pt-8 flex-1">
+            {nav.map((item) => (
+              <li key={item.href}>
                 <a
                   href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-between py-5 text-2xl font-medium tracking-tight"
+                  onClick={close}
+                  className="block py-2.5 text-[2.25rem] leading-tight font-medium tracking-[-0.03em]"
                 >
                   {item.label}
-                  <span className="text-faint text-lg" aria-hidden="true">→</span>
                 </a>
               </li>
             ))}
-            <li className="rule pt-6">
-              <a href={`mailto:${profile.email}`} className="t-small text-muted link">
-                {profile.email}
-              </a>
-            </li>
           </ul>
+
+          <div className="shell pb-10 pt-8">
+            <a href={`mailto:${profile.email}`} className="t-small link">
+              {profile.email}
+            </a>
+            {links.length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                {links.map((s) => (
+                  <li key={s.key}>
+                    <a
+                      href={s.url!}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="t-small text-muted hover:text-fg transition-colors"
+                    >
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
       )}
     </header>

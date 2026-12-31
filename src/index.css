@@ -165,6 +165,31 @@ body.no-scroll { overflow: hidden; }
   .tools-marquee { overflow-x: auto; }
 }
 
+/* ========================= hero work wall ========================= */
+
+.wall {
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+}
+.wall-col { animation: wall-up 70s linear infinite; will-change: transform; }
+.wall-col.down { animation-name: wall-down; animation-duration: 80s; }
+.wall:hover .wall-col { animation-play-state: paused; }
+@keyframes wall-up { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -50%, 0); } }
+@keyframes wall-down { from { transform: translate3d(0, -50%, 0); } to { transform: translate3d(0, 0, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .wall-col, .wall-col.down { animation: none; }
+}
+
+.strip {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+/* ========================= menu ========================= */
+
+.menu-in { animation: menu-in 0.22s ease-out both; }
+@keyframes menu-in { from { opacity: 0; transform: translate3d(0, -6px, 0); } to { opacity: 1; transform: none; } }
+
 /* ========================= reduced motion ========================= */
 
 @media (prefers-reduced-motion: reduce) {

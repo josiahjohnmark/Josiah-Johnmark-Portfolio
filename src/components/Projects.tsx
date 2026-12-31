@@ -5,7 +5,7 @@ import InViewVideo from "./InViewVideo";
 import ProjectDialog from "./ProjectDialog";
 import { SectionHead } from "./primitives";
 
-/* Projects with a launch film play it as their cover */
+/* Projects with a promo film play it as their cover */
 const coverFilm: Record<string, string> = { selah: "selah-app" };
 
 /* Smaller copies of cover images for phones */

@@ -48,7 +48,7 @@ export const posterTime: Record<string, number> = {
 };
 
 export const motionPieces: MotionPiece[] = [
-  { slug: "nike-air", title: "Nike Air", line: "Product launch film", category: "Brand", aspect: "9/16", concept: true },
+  { slug: "nike-air", title: "Nike Air", line: "Product film", category: "Brand", aspect: "9/16", concept: true },
   { slug: "figma-concept", title: "Figma", line: "Design-system brand film", category: "Tech & SaaS", aspect: "9/16", concept: true },
   { slug: "porsche-911-gt3", title: "Porsche 911 GT3", line: "Automotive spot", category: "Brand", aspect: "9/16", concept: true },
   { slug: "notion-saas", title: "Notion", line: "SaaS product promo", category: "Tech & SaaS", aspect: "9/16", concept: true },
@@ -65,7 +65,7 @@ export const motionPieces: MotionPiece[] = [
   { slug: "galaxy-s26-c", title: "Galaxy S26 — Privacy", line: "Feature film", category: "Brand", aspect: "9/16", concept: true },
   { slug: "figma-saas", title: "Figma — Canvas to Product", line: "SaaS product promo", category: "Tech & SaaS", aspect: "9/16", concept: true },
   { slug: "hook-finder", title: "Hook Finder", line: "YouTube Studio feature concept", category: "Tech & SaaS", aspect: "16/9", concept: true },
-  { slug: "selah-app", title: "Selah", line: "App launch film — my own product", category: "Tech & SaaS", aspect: "9/16" },
+  { slug: "selah-app", title: "Selah", line: "App promo — my own product", category: "Tech & SaaS", aspect: "9/16" },
   { slug: "sync-kinetic-type", title: "SYNC", line: "Kinetic typography", category: "Identity & Type", aspect: "9/16" },
   { slug: "liquid-glass-lab", title: "Liquid Glass Lab", line: "Material & type study", category: "Identity & Type", aspect: "9/16" },
   { slug: "updraft-identity", title: "Updraft", line: "Brand identity reveal", category: "Identity & Type", aspect: "9/16" },
