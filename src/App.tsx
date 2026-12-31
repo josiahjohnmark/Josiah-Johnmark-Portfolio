@@ -37,7 +37,7 @@ export default function App() {
     <>
       <Nav />
       <main>
-        <Hero onOpen={(slug) => openVideo(motionPieces, motionPieces.findIndex((p) => p.slug === slug))} />
+        <Hero />
         <MotionWork onOpen={openVideo} />
         <Projects />
         <Testimonials />

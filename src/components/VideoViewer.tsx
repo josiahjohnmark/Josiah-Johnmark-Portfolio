@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from "react";
-import { motionPoster, motionSrc, type MotionPiece } from "../data/motion";
+import React, { useEffect, useRef, useState } from "react";
+import { motionPoster, motionSrc, stories, type MotionPiece, type Story } from "../data/motion";
 import { useBodyLock } from "./primitives";
 import { suspendPreviews } from "./InViewVideo";
 
@@ -17,6 +17,7 @@ const VideoViewer: React.FC<{
   const piece = open ? list[index] : null;
   const closeRef = useRef<HTMLButtonElement>(null);
   const touchX = useRef<number | null>(null);
+  const [about, setAbout] = useState(false);
 
   useBodyLock(open);
 
@@ -45,6 +46,7 @@ const VideoViewer: React.FC<{
   if (!piece || index === null) return null;
 
   const wide = piece.aspect === "16/9";
+  const story = stories[piece.slug];
 
   return (
     <div
@@ -52,6 +54,7 @@ const VideoViewer: React.FC<{
       aria-modal="true"
       aria-label={piece.title}
       className="fixed inset-0 z-[100] bg-black flex flex-col h-[100dvh] pb-[env(safe-area-inset-bottom)]"
+      style={{ "--color-fg": "#f3f1ed", "--color-muted": "#a3a098", color: "#f3f1ed" } as React.CSSProperties}
       onClick={(e) => e.target === e.currentTarget && onChange(null)}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
@@ -84,6 +87,20 @@ const VideoViewer: React.FC<{
         </div>
       </div>
 
+      {story && (
+        <div className={`shell -mt-1 mb-2 shrink-0 ${wide ? "" : "lg:hidden"}`}>
+          <button
+            type="button"
+            onClick={() => setAbout((v) => !v)}
+            aria-expanded={about}
+            className="t-meta min-h-9 inline-flex items-center gap-1.5 hover:text-fg transition-colors"
+          >
+            {about ? "Hide story" : "About this film"}
+            <span aria-hidden="true">{about ? "↓" : "↑"}</span>
+          </button>
+        </div>
+      )}
+
       <div
         className="relative flex-1 min-h-0 flex items-center justify-center px-3 pb-3 md:pb-8"
         onClick={(e) => e.target === e.currentTarget && onChange(null)}
@@ -99,6 +116,22 @@ const VideoViewer: React.FC<{
           className={`max-h-full rounded-lg bg-black ${wide ? "w-full max-w-5xl" : "h-full w-auto max-w-full"}`}
         />
 
+        {story && !wide && (
+          <aside className="hidden lg:block w-[240px] shrink-0 ml-12 self-center">
+            <StoryText story={story} />
+          </aside>
+        )}
+
+        {story && about && (
+          <div
+            className={`menu-in absolute inset-x-3 bottom-3 md:bottom-8 rounded-lg bg-[#141414]/95 p-5 ${
+              wide ? "" : "lg:hidden"
+            }`}
+          >
+            <StoryText story={story} />
+          </div>
+        )}
+
         {list.length > 1 && (
           <>
             <NavButton side="left" onClick={() => go(-1)} />
@@ -109,6 +142,23 @@ const VideoViewer: React.FC<{
     </div>
   );
 };
+
+const StoryText: React.FC<{ story: Story }> = ({ story }) => (
+  <dl className="space-y-4">
+    {(
+      [
+        ["Brief", story.brief],
+        ["Idea", story.idea],
+        ["Craft", story.craft],
+      ] as const
+    ).map(([k, v]) => (
+      <div key={k}>
+        <dt className="t-meta">{k}</dt>
+        <dd className="t-small mt-0.5 leading-snug">{v}</dd>
+      </div>
+    ))}
+  </dl>
+);
 
 const NavButton: React.FC<{ side: "left" | "right"; onClick: () => void }> = ({ side, onClick }) => (
   <button

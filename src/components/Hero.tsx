@@ -13,18 +13,12 @@ const ROLE = "Motion designer, UI/UX designer & developer";
 const tall = motionPieces.filter((p) => p.aspect === "9/16").slice(0, 18);
 const columns: MotionPiece[][] = [0, 1, 2].map((c) => tall.filter((_, i) => i % 3 === c));
 
-const Wall: React.FC<{ onOpen: (slug: string) => void }> = ({ onOpen }) => (
+const Wall: React.FC = () => (
   <div className="wall absolute inset-0 grid grid-cols-3 gap-4 lg:gap-5 overflow-hidden" aria-hidden="true">
     {columns.map((col, c) => (
       <div key={c} className={`wall-col flex flex-col gap-4 lg:gap-5 ${c === 1 ? "down" : ""}`}>
         {[...col, ...col].map((p, i) => (
-          <button
-            key={`${p.slug}-${i}`}
-            type="button"
-            tabIndex={-1}
-            onClick={() => onOpen(p.slug)}
-            className="media block aspect-[9/16] shrink-0 bg-black"
-          >
+          <div key={`${p.slug}-${i}`} className="media aspect-[9/16] shrink-0 bg-black">
             <img
               src={motionPoster(p.slug)}
               srcSet={motionPosterSet(p.slug)}
@@ -32,19 +26,19 @@ const Wall: React.FC<{ onOpen: (slug: string) => void }> = ({ onOpen }) => (
               alt=""
               loading={i < 3 ? "eager" : "lazy"}
               decoding="async"
-              className="w-full h-full object-cover transition-opacity duration-300 hover:opacity-85"
+              className="w-full h-full object-cover"
             />
-          </button>
+          </div>
         ))}
       </div>
     ))}
   </div>
 );
 
-/* Phones: one row that drifts sideways. Touch stops it so it can be swiped;
+/* Phones: one row that drifts sideways. Display only, not tappable. Touch stops it so it can be swiped;
    it carries on a moment after the finger lifts. Runs only while on screen,
    and not at all for reduced motion. */
-const Strip: React.FC<{ onOpen: (slug: string) => void }> = ({ onOpen }) => {
+const Strip: React.FC = () => {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -102,27 +96,23 @@ const Strip: React.FC<{ onOpen: (slug: string) => void }> = ({ onOpen }) => {
   return (
     <div
       ref={ref}
+      aria-hidden="true"
       className="strip md:hidden short:hidden mt-8 -mx-[var(--gutter)] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       <ul className="flex gap-3 w-max px-[var(--gutter)]">
         {[...tall, ...tall].map((p, i) => (
-          <li key={`${p.slug}-${i}`} aria-hidden={i >= tall.length || undefined}>
-            <button
-              type="button"
-              tabIndex={i >= tall.length ? -1 : undefined}
-              onClick={() => onOpen(p.slug)}
-              className="media block w-[40vw] max-w-[220px] aspect-[9/16] bg-black"
-            >
+          <li key={`${p.slug}-${i}`}>
+            <div className="media w-[40vw] max-w-[220px] aspect-[9/16] bg-black">
               <img
                 src={motionPoster(p.slug)}
                 srcSet={motionPosterSet(p.slug)}
                 sizes="40vw"
-                alt={i >= tall.length ? "" : p.title}
+                alt=""
                 loading={i < 3 ? "eager" : "lazy"}
                 decoding="async"
                 className="w-full h-full object-cover"
               />
-            </button>
+            </div>
           </li>
         ))}
       </ul>
@@ -130,7 +120,7 @@ const Strip: React.FC<{ onOpen: (slug: string) => void }> = ({ onOpen }) => {
   );
 };
 
-const Hero: React.FC<{ onOpen: (slug: string) => void }> = ({ onOpen }) => (
+const Hero: React.FC = () => (
   <section
     id="top"
     className="pt-[calc(var(--nav-h)+28px)] pb-10 md:py-0 md:pt-[var(--nav-h)] short:pt-[calc(var(--nav-h)+16px)] short:pb-10"
@@ -166,11 +156,11 @@ const Hero: React.FC<{ onOpen: (slug: string) => void }> = ({ onOpen }) => (
           Motion and video for brands. Websites, apps and games, designed and built.
         </p>
 
-        <Strip onOpen={onOpen} />
+        <Strip />
       </div>
 
       <div className="hidden md:block short:hidden md:col-span-6 lg:col-span-7 relative">
-        <Wall onOpen={onOpen} />
+        <Wall />
       </div>
     </div>
   </section>

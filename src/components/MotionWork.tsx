@@ -5,6 +5,7 @@ import {
   motionPoster, motionPosterSet,
   motionSrc,
   posterTime,
+  stories,
   type MotionPiece,
 } from "../data/motion";
 import InViewVideo from "./InViewVideo";
@@ -27,7 +28,7 @@ export const MotionCard: React.FC<{ piece: MotionPiece; onOpen: () => void }> = 
       />
     </div>
     <p className="mt-3 t-small font-medium leading-snug">{piece.title}</p>
-    <p className="t-meta">{piece.line}</p>
+    <p className="t-meta mt-0.5">{stories[piece.slug]?.brief ?? piece.line}</p>
     <span className="sr-only">Play with sound</span>
   </button>
 );
