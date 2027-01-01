@@ -4,7 +4,7 @@
     "initials": "JJ",
     "role": "Motion Designer, UI/UX Designer & Developer",
     "statement": "I design motion, edit video, and build websites, apps and games. I also draw in pencil.",
-    "location": "Nigeria · Working with clients worldwide",
+    "location": "Abuja, Nigeria · Working with clients worldwide",
     "available": true,
     "availableLabel": "Available for freelance",
     "email": "josiahjohnmark9@gmail.com",
@@ -48,10 +48,10 @@
   "resumeUrl": null,
   "about": {
     "paragraphs": [
-      "I started with a pencil.",
-      "For more than seven years I drew portraits from observation. That led to digital design, then motion, then code. Now I do all of it: I shape the idea, animate it, and build the product it lives in.",
-      "I use AI tools where they save time, in research, iteration and code, and keep every frame and layout art-directed by hand. Clients get speed without the work looking generic.",
-      "Alongside client work I build my own products, including the mobile game Ludo NX and the Selah app, and I run a YouTube channel about design and motion."
+      "I start with the problem, not the pixels.",
+      "Every brief hides one real problem: a feature nobody understands, a page people leave, a launch that has three seconds to land. I find it first, then solve it with whatever fits best: motion, design or code.",
+      "I came to this through pencil portraits and a degree in biochemistry. One taught me to look closely. The other taught me to test an idea until it holds.",
+      "And because I design, animate and build the work myself, nothing waits on a handoff. Ideas move from sketch to shipped quickly."
     ],
     "closing": "Ideas, made real, and made to move.",
     "facts": [
@@ -61,15 +61,15 @@
       },
       {
         "label": "Based in",
-        "value": "Nigeria, working remotely"
+        "value": "Abuja, Nigeria, working remotely"
       },
       {
-        "label": "Shipped",
-        "value": "Ludo NX · 3 live client sites"
+        "label": "Studied",
+        "value": "B.Sc. Biochemistry, 2024"
       },
       {
         "label": "Foundation",
-        "value": "7+ years traditional art"
+        "value": "7+ years of pencil art"
       }
     ]
   },

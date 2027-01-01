@@ -43,11 +43,11 @@ const Nav: React.FC = () => {
       <nav className="shell h-full flex items-center justify-between" aria-label="Primary">
         <a href="#top" className="flex items-center gap-2.5 min-h-11" onClick={close}>
           <Mark title={profile.name} className="h-5" />
-          <span className="hidden md:inline t-small font-medium">{profile.name}</span>
+          <span className="hidden lg:inline t-small font-medium">{profile.name}</span>
         </a>
 
-        <div className="flex items-center gap-2 md:gap-8">
-          <ul className="hidden md:flex items-center gap-8">
+        <div className="flex items-center gap-2 md:gap-6 lg:gap-8">
+          <ul className="hidden md:flex items-center gap-6 lg:gap-8">
             {nav.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="t-small text-muted hover:text-fg transition-colors py-2">

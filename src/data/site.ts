@@ -40,6 +40,7 @@ export const explorations = content.explorations;
 export const nav = [
   { href: "#motion", label: "Motion" },
   { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
   { href: "#services", label: "Services" },
   { href: "#about", label: "About" },
 ];

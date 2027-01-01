@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import About from "./components/About";
 import Contact from "./components/Contact";
+import Experience from "./components/Experience";
 import Hero from "./components/Hero";
 import MotionWork from "./components/MotionWork";
 import Nav from "./components/Nav";
@@ -40,6 +41,7 @@ export default function App() {
         <Hero />
         <MotionWork onOpen={openVideo} />
         <Projects />
+        <Experience />
         <Testimonials />
         <Services />
         <Tools />

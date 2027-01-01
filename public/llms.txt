@@ -3,7 +3,7 @@
 > Josiah Johnmark (Josiah Nanjul Johnmark, also known as JosyArt) is a Nigerian motion designer, UI/UX designer and developer. He makes motion graphics and edits video for brands, and designs and builds websites, apps and games, including the mobile game Ludo NX. He started as a pencil portrait artist.
 
 - Website: https://www.josiahjohnmark.tech/
-- Based in: Nigeria, working with clients worldwide
+- Based in: Abuja, Nigeria, working with clients worldwide
 - Available for: freelance motion design, video editing, UI/UX design, and website, app and game development
 - Contact: josiahjohnmark9@gmail.com
 
@@ -14,6 +14,17 @@
 - Websites and apps: designed and built end to end. Tools: React, TypeScript, Tailwind CSS, Three.js, Vercel.
 - Games: mobile games in Unity and Unreal Engine, covering systems, interface and art.
 - Drawing: more than seven years of traditional pencil portraits.
+
+## Experience
+
+- Motion & Visual Designer, Freecords (Amsterdam, remote contract), 2026
+- Motion & Visual Designer, Copperworks Studio (project-based), 2026
+- Motion Designer, Wheelhouse (project-based), 2026
+- Video Editor & Visual Designer, Lottielab (project-based), 2025
+- Motion Graphics Designer, Tella (project-based), 2025
+- Animation & Video Editing Intern, Grizzle, 2024
+- Freelance UI/UX designer, motion designer and video editor, 2021 to present
+- Education: B.Sc. Biochemistry, Federal University Kashere, 2024
 
 ## Selected work
 

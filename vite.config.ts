@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { defineConfig, type Plugin } from 'vite';
 import { fileURLToPath } from 'url';
+import { experience } from './src/data/experience';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
@@ -197,6 +198,10 @@ function seoFallback(): Plugin {
         })
         .join('');
 
+      const experienceHtml = experience
+        .map((r) => `<li><h3>${esc(r.role)}, ${esc(r.company)} (${esc(r.years)})</h3><p>${esc(r.terms)}. ${esc(r.line)}</p></li>`)
+        .join('');
+
       const capabilitiesHtml = (data.capabilities || [])
         .map(
           (c: { title: string; body: string; tools?: string[] }) =>
@@ -216,6 +221,7 @@ function seoFallback(): Plugin {
             <p>${esc(data.profile?.location)}</p>
           </section>
           <section id="work"><h2>Selected work</h2>${projectsHtml}</section>
+          <section id="experience"><h2>Experience</h2><ul>${experienceHtml}</ul></section>
           <section id="about"><h2>About ${esc(data.profile?.name)}</h2>${paragraphsHtml}<p>${esc(data.about?.closing)}</p><dl>${factsHtml}</dl></section>
           <section id="capabilities"><h2>What I do</h2><ul>${capabilitiesHtml}</ul></section>
           <section id="contact">
